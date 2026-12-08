@@ -247,6 +247,74 @@ section { padding-block: clamp(80px, 11vw, 140px); }
 .card:hover img, .card:focus-visible img { transform: scale(1.03); }
 .card:hover .play, .card:focus-visible .play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
+/* ---------- Featured work ---------- */
+.feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+@media (min-width: 820px) { .feat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.feat { display: grid; gap: 12px; min-width: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.feat .thumb {
+  position: relative; aspect-ratio: 4 / 5; max-width: 100%; border-radius: var(--r-lg); overflow: hidden;
+  background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); transition: transform .3s var(--ease), box-shadow .3s;
+}
+.feat .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .6s var(--ease); }
+.feat .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(8,9,7,.55)); }
+.feat .chip {
+  position: absolute; left: 12px; top: 12px; z-index: 1; padding: 5px 10px; border-radius: 999px; font-size: .75rem; font-weight: 500;
+  background: rgba(12,13,11,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(236,237,230,.16);
+}
+.feat .play {
+  position: absolute; right: 12px; bottom: 12px; z-index: 1; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--olive); display: grid; place-items: center; transition: transform .25s var(--ease);
+}
+.feat .play svg { width: 14px; height: 14px; margin-left: 2px; fill: #10120b; }
+.feat:hover .thumb, .feat:focus-visible .thumb { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--olive), 0 24px 48px -20px rgba(0,0,0,.85); }
+.feat:hover .thumb img, .feat:focus-visible .thumb img { transform: scale(1.03); }
+.feat:hover .play { transform: scale(1.08); }
+.feat .meta { display: grid; gap: 2px; min-width: 0; }
+.feat .meta span { color: var(--muted); font-size: .875rem; }
+.feat .meta strong { font-weight: 550; font-size: 1.05rem; letter-spacing: -.015em; line-height: 1.3; }
+
+/* ---------- Hook testing ---------- */
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.hooks { display: grid; gap: clamp(32px, 5vw, 64px); grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 960px) { .hooks { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .hooks .sec-head { margin-bottom: 0; } }
+.hook-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 18px); }
+.hook-row .feat .thumb { aspect-ratio: 9 / 16; border-radius: var(--r-md); }
+.hook-row .feat .play { width: 38px; height: 38px; right: 10px; bottom: 10px; }
+.hook-row .feat .meta strong { font-size: .95rem; }
+.hook-row .feat .meta span { font-size: .8125rem; }
+
+/* ---------- Services ---------- */
+.services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; background: var(--line); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+@media (min-width: 700px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .services { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.services li { background: var(--bg); padding: 26px 26px 30px; display: grid; gap: 8px; align-content: start; min-width: 0; transition: background .2s; }
+.services li:hover { background: var(--surface); }
+.services h3 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+.services p { margin: 0; color: var(--muted); font-size: .975rem; max-width: 40ch; }
+.deliver { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; padding: 20px 24px; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.deliver div { display: grid; gap: 2px; min-width: 0; }
+.deliver span { color: var(--muted); font-size: .875rem; }
+.deliver strong { font-weight: 550; letter-spacing: -.01em; }
+
+/* ---------- Archive and brief ---------- */
+.arch-open { display: flex; gap: 10px; flex-wrap: wrap; }
+.strips:not([hidden]) { margin-top: clamp(32px, 4vw, 44px); }
+.brief { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: clamp(22px, 3vw, 32px); border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line); margin-bottom: 14px; }
+@media (min-width: 760px) { .brief { grid-template-columns: repeat(2, minmax(0, 1fr)); } .brief .wide { grid-column: 1 / -1; } }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: .875rem; color: var(--muted); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line-2);
+  background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field input::placeholder, .field textarea::placeholder { color: #6c6f66; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--olive); box-shadow: 0 0 0 3px rgba(163,175,98,.18); }
+.field.error input, .field.error textarea { border-color: #d07a5f; }
+.field .err { color: #e39a82; font-size: .8125rem; }
+.brief-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brief-foot p { margin: 0; font-size: .875rem; }
+
 .work-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: clamp(32px, 4vw, 44px); }
 .work-foot p { margin: 0; color: var(--muted); font-size: .9375rem; }
 
@@ -378,7 +446,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Rainiel Paz</a>
     <nav class="nav-links" aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#process">Process</a>
+      <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a class="btn btn-sm" href="#contact">Hire me</a>
@@ -392,19 +460,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="hero-copy" data-enter>
         <span class="role"><span class="dot" aria-hidden="true"></span>Video editor for short-form ads</span>
         <h1 class="name">Rainiel <span class="last">Paz</span></h1>
-        <p class="lead">I edit DTC, animation style and talking-head ads that hook in the first second and hold to the last frame. Cut in CapCut Pro, delivered for every platform.</p>
+        <p class="lead">I edit UGC, AI avatar, animated and talking-head ads for DTC brands, plus the hook variations you need to test them. Cut in CapCut Pro, delivered in every format.</p>
         <div class="cta">
           <a class="btn" href="#work">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
-            Watch the edits
+            See featured work
           </a>
           <a class="btn btn-ghost" href="#contact">Hire me</a>
         </div>
         <dl class="specs">
           <div><dt>Edits online</dt><dd id="meta-count">—</dd></div>
           <div><dt>Ad formats</dt><dd id="hero-cats">—</dd></div>
-          <div><dt>Editing suite</dt><dd>CapCut Pro</dd></div>
-          <div><dt>Degree</dt><dd>BS CpE</dd></div>
+          <div><dt>Editing in</dt><dd>CapCut Pro</dd></div>
+          <div><dt>Based in</dt><dd>GMT+8</dd></div>
         </dl>
       </div>
 
@@ -427,23 +495,51 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   </div>
 
   <section id="work">
-    <div class="wrap work-top">
+    <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">Selected work</span>
-        <h2>Every edit, ready to play</h2>
-        <p>Hover a row to stop it, then click any video to watch it in full.</p>
+        <span class="kicker">Featured work</span>
+        <h2>Nine ads, nine different jobs</h2>
+        <p>UGC, product, animated, AI avatar and long-form sales videos. Click any ad to watch it in full.</p>
       </div>
-      <div class="tally">
-        <div><strong id="t-videos">—</strong><span>videos</span></div>
-        <div><strong id="t-cats">—</strong><span>ad formats</span></div>
+      <div class="feat-grid" id="feat-grid"></div>
+      <div class="work-foot">
+        <p>Want more? The full archive of <span id="arch-count">every</span> edit is further down the page.</p>
+        <a class="btn btn-ghost" href="#archive">Browse the archive</a>
       </div>
     </div>
+  </section>
 
-    <div class="strips" id="strips"></div>
+  <section id="hooks" class="band">
+    <div class="wrap hooks">
+      <div class="sec-head">
+        <span class="kicker">Hook testing</span>
+        <h2>One ad, three ways in</h2>
+        <p>The first three seconds decide whether an ad gets watched. For every winning concept I cut several openings on the same body, so you can test them against each other and scale the one that wins.</p>
+        <p class="muted" id="hooks-title"></p>
+      </div>
+      <div class="hook-row" id="hook-row"></div>
+    </div>
+  </section>
 
-    <div class="wrap work-foot">
-      <p>Videos stream from my Google Drive portfolio, and new edits appear here automatically.</p>
-      <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/13KykBFoLidFApCm43zqoAMBP_JkL3Th4?usp=drive_link" target="_blank" rel="noopener">Open the Drive folder</a>
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Services</span>
+        <h2>What I can cut for you</h2>
+        <p>Send the footage, script or brief. You get finished ads, ready to upload to Meta and TikTok.</p>
+      </div>
+      <ul class="services">
+        <li><h3>UGC and DTC ads</h3><p>15 to 60 second vertical ads from creator footage, product shots and b-roll, with captions, sound design and color.</p></li>
+        <li><h3>Hook variations</h3><p>Several new openings for one ad, so you can test angles without reshooting.</p></li>
+        <li><h3>AI avatar ads</h3><p>Ads built around AI presenters, edited so they hold attention like real creator content.</p></li>
+        <li><h3>Animated ads</h3><p>Character-led and illustrated ads with motion text, timed to the voiceover.</p></li>
+        <li><h3>Talking-head ads</h3><p>Founder and expert videos cut tight, with punch-ins, captions and clean audio.</p></li>
+        <li><h3>VSLs</h3><p>Long-form sales videos paced to keep viewers watching to the offer.</p></li>
+      </ul>
+      <div class="deliver">
+        <div><span>Every delivery includes</span><strong>Captions, music and sound effects, color, and exports in 9:16, 4:5 and 1:1</strong></div>
+        <a class="btn" href="#contact">Ask for rates</a>
+      </div>
     </div>
   </section>
 
@@ -451,8 +547,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">Process</span>
-        <h2>How an edit comes together</h2>
-        <p>Every project moves through the same six stages, from the first import to the file you publish.</p>
+        <h2>From brief to upload-ready</h2>
+        <p>The same six steps on every ad, so you always know what comes back and when.</p>
       </div>
 
       <div class="nle" role="img" aria-label="An editing timeline showing the six stages of the process across video and audio tracks">
@@ -488,12 +584,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       </div>
 
       <ol class="steps">
-        <li><span class="num mono">01</span><h3>Organize and sync</h3><p>Footage is sorted, labeled and synced with audio so the edit starts clean.</p></li>
-        <li><span class="num mono">02</span><h3>Find the hook</h3><p>I pull the strongest moments and build the structure around the first three seconds.</p></li>
-        <li><span class="num mono">03</span><h3>Tighten the pacing</h3><p>Every cut is trimmed to the frame. Titles, captions and b-roll go in where they add meaning.</p></li>
-        <li><span class="num mono">04</span><h3>Grade the look</h3><p>Shots are matched, then graded so the whole ad has one consistent mood.</p></li>
-        <li><span class="num mono">05</span><h3>Mix the sound</h3><p>Dialogue is cleaned and leveled, with music and effects mixed to support the picture.</p></li>
-        <li><span class="num mono">06</span><h3>Export for the platform</h3><p>Final files go out in the right format, aspect ratio and size for where they will run.</p></li>
+        <li><span class="num mono">01</span><h3>Brief and references</h3><p>You send the script, footage and a few ads you like. I confirm the angle, length and formats before cutting.</p></li>
+        <li><span class="num mono">02</span><h3>Hook-first rough cut</h3><p>I build the opening three seconds first, then the story that pays it off.</p></li>
+        <li><span class="num mono">03</span><h3>Pacing and captions</h3><p>Every cut is trimmed to the frame, with captions and b-roll where they keep people watching.</p></li>
+        <li><span class="num mono">04</span><h3>Sound and color</h3><p>Music, sound effects and a clean voice mix, with shots matched and graded.</p></li>
+        <li><span class="num mono">05</span><h3>Variations</h3><p>Extra hooks and versions for testing, cut on the same body.</p></li>
+        <li><span class="num mono">06</span><h3>Delivery</h3><p>Final files in 9:16, 4:5 and 1:1, named and ready to upload.</p></li>
       </ol>
     </div>
   </section>
@@ -510,16 +606,57 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="kit">
           <div><span>Degree</span><strong>BS in Computer Engineering</strong></div>
           <div><span>Editing software</span><strong>CapCut Pro</strong></div>
+          <div><span>Based in</span><strong>Philippines, GMT+8, remote</strong></div>
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="archive" style="padding-top:0">
+    <div class="wrap work-top">
+      <div class="sec-head">
+        <span class="kicker">Archive</span>
+        <h2>Every edit, ready to play</h2>
+        <p>The full library, synced from my Google Drive. New edits appear here automatically.</p>
+      </div>
+      <div class="tally">
+        <div><strong id="t-videos">—</strong><span>videos</span></div>
+        <div><strong id="t-cats">—</strong><span>ad formats</span></div>
+      </div>
+    </div>
+    <div class="wrap arch-open" id="arch-open">
+      <button type="button" class="btn btn-ghost" id="arch-btn" aria-expanded="false" aria-controls="strips">Show the full archive</button>
+      <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/13KykBFoLidFApCm43zqoAMBP_JkL3Th4?usp=drive_link" target="_blank" rel="noopener">Open the Drive folder</a>
+    </div>
+    <div class="strips" id="strips" hidden></div>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
       <span class="kicker">Contact</span>
       <h2>Have footage? Let's cut it.</h2>
-      <p class="intro">Email me or message me on WhatsApp with what you have in mind, and I'll get back to you.</p>
+      <p class="intro">Fill in the brief below to email it to me, or reach me directly by email or WhatsApp.</p>
+      <form class="brief" id="brief" novalidate>
+        <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="b-brand">Brand or company</label><input id="b-brand" name="brand" autocomplete="organization"></div>
+        <div class="field"><label for="b-type">What do you need?</label>
+          <select id="b-type" name="type">
+            <option>UGC or DTC ads</option>
+            <option>Hook variations</option>
+            <option>AI avatar ads</option>
+            <option>Animated ads</option>
+            <option>Talking-head ads</option>
+            <option>VSL</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="b-count">How many videos?</label><input id="b-count" name="count" inputmode="numeric" placeholder="For example, 5 ads plus 3 hooks each"></div>
+        <div class="field wide"><label for="b-msg">Project details</label><textarea id="b-msg" name="msg" rows="4" required placeholder="Product, deadline, footage you have, links to reference ads"></textarea></div>
+        <div class="brief-foot wide">
+          <p class="muted" id="b-note">Sending opens your email app with the brief filled in.</p>
+          <button type="submit" class="btn">Send the brief</button>
+        </div>
+      </form>
       <div class="contacts">
         <div class="contact-card">
           <span>Email</span>
@@ -569,6 +706,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   </div>
 </div>
 
+<script src="featured.js"></script>
 <script src="videos.js"></script>
 <script>
 (function () {
@@ -598,6 +736,33 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   $('t-cats').textContent = cats.length;
   $('meta-count').textContent = total;
   $('hero-cats').textContent = cats.length;
+  $('arch-count').textContent = total;
+
+  var playSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>';
+  function featCard(v, list, i, chip) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'feat';
+    b.setAttribute('aria-label', 'Play ' + v.title + (v.cat ? ', ' + v.cat : ''));
+    b.innerHTML = '<span class="thumb"><img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+      (chip ? '<span class="chip"></span>' : '') + '<span class="play">' + playSvg + '</span></span>' +
+      '<span class="meta"><span></span><strong></strong></span>';
+    var img = b.querySelector('img');
+    thumbFallback(img, v.id, 640);
+    img.src = thumb(v.id, 640);
+    if (chip) b.querySelector('.chip').textContent = chip;
+    b.querySelector('.meta span').textContent = v.sub;
+    b.querySelector('.meta strong').textContent = v.title;
+    b.addEventListener('click', function () { openPlayer(list, i); });
+    return b;
+  }
+  var F = window.FEATURED || { work: [], hooks: { videos: [] } };
+  var featList = F.work.map(function (w) { return { id: w.id, title: w.title, cat: w.brand + ' · ' + w.format, sub: w.brand, chip: w.format }; });
+  featList.forEach(function (v, i) { $('feat-grid').appendChild(featCard(v, featList, i, v.chip)); });
+  var hookList = (F.hooks.videos || []).map(function (h) { return { id: h.id, title: h.label, cat: F.hooks.title, sub: 'Same ad, new opening' }; });
+  hookList.forEach(function (v, i) { $('hook-row').appendChild(featCard(v, hookList, i, null)); });
+  $('hooks-title').textContent = hookList.length ? 'Shown here: ' + F.hooks.title + ', ' + hookList.length + ' hooks.' : '';
+  if (!hookList.length) $('hooks').hidden = true;
 
   function thumb(id, w) { return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + (w || 400); }
   function thumbFallback(img, id, w) {
@@ -608,8 +773,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   }
 
   // ---------- Rolling bins ----------
-  var strips = $('strips');
+  var strips = $('strips'), built = false;
   var playIcon = '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>';
+  $('arch-btn').addEventListener('click', function () {
+    var open = strips.hidden;
+    if (open && !built) { buildStrips(); built = true; }
+    strips.hidden = !open;
+    this.setAttribute('aria-expanded', String(open));
+    this.textContent = open ? 'Hide the archive' : 'Show the full archive';
+  });
+  function buildStrips() {
   cats.forEach(function (c, ci) {
     var block = document.createElement('div');
     block.className = 'strip';
@@ -645,7 +818,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       cap.textContent = s.v.title;
       b.appendChild(img); b.appendChild(cap);
       b.insertAdjacentHTML('beforeend', playIcon);
-      b.addEventListener('click', function () { openPlayer(ci, s.i); });
+      b.addEventListener('click', function () { openPlayer(c.videos, s.i); });
       belt.appendChild(b);
     });
     belt.style.setProperty('--dur', Math.round(set.length * 4.5) + 's');
@@ -659,6 +832,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     block.appendChild(vp);
     strips.appendChild(block);
   });
+  }
 
   // ---------- Player ----------
   var player = $('player'), box = $('frame-box'), cur = null, lastFocus = null;
@@ -668,12 +842,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     box.style.setProperty('--ar', w + ' / ' + h);
     box.classList.toggle('wide', w > h);
   }
-  function load(ci, vi) {
-    var c = cats[ci], v = c.videos[vi];
-    cur = { ci: ci, vi: vi };
-    $('p-cat').textContent = c.name;
+  function load(list, vi) {
+    var v = list[vi];
+    cur = { list: list, vi: vi };
+    $('p-cat').textContent = v.cat || '';
     $('p-name').textContent = v.title;
-    $('p-count').textContent = pad(vi + 1) + ' / ' + pad(c.videos.length);
+    $('p-count').textContent = pad(vi + 1) + ' / ' + pad(list.length);
     $('p-drive').href = 'https://drive.google.com/file/d/' + v.id + '/view';
     var bg = $('p-bg');
     thumbFallback(bg, v.id, 1000);
@@ -693,9 +867,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     f.addEventListener('load', function () { box.classList.add('ready'); });
     box.appendChild(f);
   }
-  function openPlayer(ci, vi) {
+  function openPlayer(list, vi) {
     lastFocus = document.activeElement;
-    load(ci, vi);
+    load(list, vi);
     player.hidden = false;
     document.body.classList.add('locked');
     requestAnimationFrame(function () { player.classList.add('open'); });
@@ -713,8 +887,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   }
   function step(d) {
     if (!cur) return;
-    var n = cats[cur.ci].videos.length;
-    load(cur.ci, (cur.vi + d + n) % n);
+    var n = cur.list.length;
+    load(cur.list, (cur.vi + d + n) % n);
   }
   $('p-close').addEventListener('click', closePlayer);
   $('p-prev').addEventListener('click', function () { step(-1); });
@@ -848,6 +1022,27 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     frame.classList.remove('probing');
     drawProbe(null);
     $('scope-read').textContent = 'IRE';
+  });
+
+  // ---------- Brief form: composes an email in the visitor's own mail app ----------
+  var brief = $('brief');
+  function fieldError(id, msg) {
+    var f = $(id).parentNode, e = f.querySelector('.err');
+    f.classList.toggle('error', !!msg);
+    if (msg) { if (!e) { e = document.createElement('span'); e.className = 'err'; f.appendChild(e); } e.textContent = msg; }
+    else if (e) e.remove();
+  }
+  brief.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('b-name').value.trim(), msg = $('b-msg').value.trim();
+    fieldError('b-name', name ? '' : 'Add your name so I know who to reply to.');
+    fieldError('b-msg', msg ? '' : 'Add a few details about the project.');
+    if (!name || !msg) { (name ? $('b-msg') : $('b-name')).focus(); return; }
+    var brand = $('b-brand').value.trim(), type = $('b-type').value, count = $('b-count').value.trim();
+    var subject = 'Project brief: ' + type + (brand ? ' for ' + brand : '');
+    var body = 'Name: ' + name + '\nBrand: ' + (brand || '-') + '\nNeed: ' + type + '\nHow many: ' + (count || '-') + '\n\n' + msg + '\n';
+    window.location.href = 'mailto:pazrainiel26@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    $('b-note').textContent = 'Your email app should open with the brief filled in. If it doesn\'t, copy the email address below.';
   });
 
   // ---------- Copy buttons ----------
